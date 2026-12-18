@@ -1,24 +1,7 @@
 local loaded, treesitter = pcall(require, "nvim-treesitter")
 if not loaded then return end
 
-treesitter.setup {
-    highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = true,
-    },
-    indent = {
-        enable = true,
-        disable = { "python", "yaml" },
-    },
-    textobjects = {
-        select = {
-            enable = true,
-            lookahead = true,
-        }
-    }
-}
-
-local ensure_installed = {
+treesitter.install({
     "vim",
     "python",
     "c",
@@ -39,27 +22,23 @@ local ensure_installed = {
     "css",
     "html",
     "jinja",
-}
+})
 
-local already_installed = require("nvim-treesitter.config").get_installed()
-local to_install = {}
-
-for _, parser in ipairs(ensure_installed) do
-    if not vim.tbl_contains(already_installed, parser) then
-        table.insert(to_install, parser)
-    end
-end
-
-if #to_install > 0 then
-    treesitter.install(to_install)
-end
-
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { '<filetype>' },
-    callback = function()
-        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-        vim.wo[0][0].foldmethod = 'expr'
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        vim.treesitter.start()
+local no_ts_indent = { python = true, yaml = true }
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("ded_treesitter", { clear = true }),
+    callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match)
+        if not lang then return end
+        -- Starting Tree-sitter without highlight queries disables Vim syntax for nothing.
+        local ok, highlights = pcall(vim.treesitter.query.get, lang, "highlights")
+        if not ok or not highlights or not pcall(vim.treesitter.start, args.buf, lang) then
+            return
+        end
+        vim.wo[0][0].foldmethod = "expr"
+        vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        if not no_ts_indent[args.match] then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
     end,
 })

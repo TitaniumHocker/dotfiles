@@ -1,7 +1,7 @@
 local loaded, tree = pcall(require, "nvim-tree")
 if not loaded then return end
 
-local key = require("ded.key")
+local key = require("ded.keymaps")
 
 tree.setup {
     diagnostics = {

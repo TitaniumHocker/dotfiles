@@ -1,11 +1,26 @@
-local loaded, telescope = pcall(require, "telescope")
-if not loaded then return end
+local builtin = require("telescope.builtin")
+local actions = require("telescope.actions")
+local state = require("telescope.actions.state")
+local nmap = require("ded.keymaps").nmap
 
-local key = require("ded.key")
+require("telescope").setup({})
+vim.api.nvim_set_hl(0, "TelescopeSelection", { link = "Visual" })
 
-telescope.setup()
-
-key.nmap("<leader>ff", ":Telescope find_files<CR>")
-key.nmap("<leader>fg", ":Telescope live_grep<CR>")
-key.nmap("<leader>fb", ":Telescope buffers<CR>")
-key.nmap("<leader>fh", ":Telescope help_tags<CR>")
+nmap("<leader>ff", builtin.find_files, "Find files")
+nmap("<leader>fg", builtin.live_grep, "Live grep")
+nmap("<leader>fb", builtin.buffers, "Find buffer")
+nmap("<leader>fh", builtin.help_tags, "Find help tag")
+nmap("<A-p>", builtin.buffers, "Pick buffer")
+nmap("<A-P>", function()
+    builtin.buffers({
+        prompt_title = "Close buffer",
+        attach_mappings = function(prompt)
+            actions.select_default:replace(function()
+                local entry = state.get_selected_entry()
+                actions.close(prompt)
+                if entry then require("mini.bufremove").delete(entry.bufnr) end
+            end)
+            return true
+        end,
+    })
+end, "Pick buffer to close")

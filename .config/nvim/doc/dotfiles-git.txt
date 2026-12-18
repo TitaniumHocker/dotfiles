@@ -1,0 +1,19 @@
+*dotfiles-git*  Stage selected lines from Neovim
+
+Save the file (:w), select lines with V, then press <Space>i. To stage a
+range by line number, use :10,15StageLines. The command compares the file
+with the index, not HEAD. Staging a line replaces its indexed version;
+changes outside the selection and the working file are left alone. Avoid
+simultaneous index writes: the diff and apply are separate Git commands.
+Use `git diff --cached` to check the result.
+
+Only saved, tracked text files are supported. Select any part of an insertion
+or a one-for-one replacement. If a replacement changes the number of lines,
+select the entire new block. Use `git add -p` for deletions or to edit a
+patch manually.
+
+Use `git diff` to view unstaged changes and `git mergetool` (nvimdiff) to
+resolve conflicts. If you resolve a conflict by hand, save the file and run
+`git add -- <file>`.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:

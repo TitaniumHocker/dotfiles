@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.9.0",
   "theme": "system/system",
   "packages": [
     "npm:pi-subagents",
@@ -7,7 +7,6 @@
     "npm:@dietrichgebert/ponytail",
     "npm:pi-lens",
     "npm:pi-web-access",
-    "npm:@vigolium/piolium",
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@gotgenes/pi-permission-system",
     "npm:@juicesharp/rpiv-todo",
@@ -32,5 +31,14 @@
   "extensions": [
     "-builtin:mcp",
     "~/.pi/agent/local-extensions"
-  ]
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "51.0.0",
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:@narumitw/pi-goal\",\"scope\":\"user\"}": "0.55.13",
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1"
+  }
 }

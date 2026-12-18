@@ -1,9 +1,16 @@
-local key = require("ded.key")
+local key = require("ded.keymaps")
 
 key.nmap("<leader>e", "<cmd>lua vim.diagnostic.open_float()<CR>")
 key.nmap("[d", "<cmd>lua vim.diagnostic.goto_prev()<CR>")
 key.nmap("]d", "<cmd>lua vim.diagnostic.goto_next()<CR>")
 key.nmap("<leader>q", "<cmd>lua vim.diagnostic.setloclist()<CR>")
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "qf",
+    callback = function(ev)
+        key.bnmap(ev.buf, "<A-c>", "<Cmd>setlocal bufhidden=unload<CR><Cmd>close!<CR>")
+    end,
+})
 
 local on_attach = function(client, bufnr)
     -- See `:help vim.lsp.*` for documentation on any of the below functions
@@ -20,14 +27,8 @@ local on_attach = function(client, bufnr)
 end
 
 local setup = function(name, settings)
-    local capabilities = vim.lsp.protocol.make_client_capabilities()
-    local loaded, lspcmp = pcall(require, "cmp_nvim_lsp")
-    if loaded then
-        capabilities = lspcmp.default_capabilities(capabilities)
-    end
     vim.lsp.config(name, {
         on_attach = on_attach,
-        capabilities = capabilities,
         settings = settings,
         autostart = true,
     })

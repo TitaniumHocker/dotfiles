@@ -1,4 +1,3 @@
-.config/nvim/plugin/packer_compiled.lua
 .config/fish/conf.d/locals.fish
 .config/fish/.autoinstall
 .config/emacs/elpa
@@ -17,3 +16,5 @@ __pycache__
 .pi/agent/node_modules/
 
 .config/tmux/plugins
+.config/hax/config.json
+.config/hax-mcp/servers.json
